@@ -1,0 +1,566 @@
+\documentclass[a4paper]{article}
+
+% Pacchetti necessari
+\usepackage[italian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{array}
+
+% Impostazioni margini
+\geometry{
+    left=3cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Impostazioni header e footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Consulenza Tecnica - Caso SRL vs. SPA}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Spaziatura
+\onehalfspacing
+
+\begin{document}
+
+% Frontespizio
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\LARGE\bfseries RELAZIONE DI CONSULENZA TECNICA}\\[0.5cm]
+    {\Large INFORMATICA FORENSE}\\[2cm]
+
+    {\large\bfseries Caso:}\\[0.3cm]
+    {\Large SRL (Attore) vs. SPA (Convenuto)}\\[1.5cm]
+
+    {\large\bfseries Oggetto:}\\[0.3cm]
+    {\large Analisi forense di materiale informatico sequestrato\\
+    e accertamento dell'eventuale invio illecito di documenti aziendali}\\[2cm]
+
+
+    {\Large [Nome Cognome Matricola]}\\[0.5cm]
+    {\Large [Nome Cognome Matricola]}\\[0.5cm]
+    {\Large [Nome Cognome Matricola]}\\[0.5cm]
+
+
+    {\large Dicembre 2025}
+
+    \vfill
+\end{titlepage}
+
+\newpage
+
+\section{Contesto del caso}
+
+La società SRL ha presentato istanza di ricorso sostenendo che la società SPA fosse in possesso di materiali di proprietà dell'azienda SRL. A seguito dell'istanza, il Giudice ha autorizzato il sequestro del materiale informatico (qualsiasi supporto in grado di immagazzinare dati) in possesso dell'azienda SPA.
+Dopo aver effettuato il sequestro, si deve analizzare il computer portatile detenuto dal titolare dell'azienda SPA.
+L'azienda SRL ha inoltre depositato (al momento della presentazione della richiesta di ricorso) una memoria USB contenente dei disegni sviluppati da quest'ultima nel tempo. Questo materiale costituisce patrimonio aziendale riservato, ed è l'oggetto del ricorso. L'azienda SRL quindi sospetta che questi disegni siano stati illegalmente inviati per email da un ex dipendente interno all'azienda. Purtroppo l'azienda SRL non può procurarsi il PC del proprio ex dipendente.
+
+\section{Quesiti Tecnici}
+
+Il Giudice ha posto i seguenti quesiti al consulente tecnico:
+
+\subsection{Quesito 1: Acquisizione del Materiale Sequestrato}
+
+\textit{``Si acquisiscano sia la memoria di massa sia il disco interno del pc portatile sequestrato.''}
+
+\textbf{Obiettivo del quesito:} Creare copie forensi dei supporti digitali sequestrati presso l'azienda SPA per preservare l'integrità delle prove digitali e consentire l'analisi senza alterare i dati originali.
+
+\subsection{Quesito 2: Accertamento della Presenza di Software dalla Memoria USB}
+
+\textit{``Si accerti l'eventuale presenza del software contenuto nella memoria USB, o di parti di questo, all'interno del disco del pc portatile. Questo deve essere fatto dimostrando che è stato inviato illegalmente per email.''}
+
+\textbf{Obiettivo del quesito:}
+\begin{enumerate}[leftmargin=*]
+    \item Verificare se i file contenuti nella memoria USB depositata da SRL (disegni aziendali riservati) siano presenti, in tutto o in parte, nel disco rigido del computer portatile sequestrato presso SPA
+    \item Dimostrare, attraverso l'analisi forense, che tali file sono stati trasmessi tramite posta elettronica in modo illegittimo
+    \item Identificare eventuali tracce digitali che attestino l'invio tramite email dei documenti riservati
+\end{enumerate}
+
+\section{Materiale Esaminato}
+
+\subsection{Reperti Acquisiti}
+
+I seguenti reperti sono stati sottoposti ad analisi forense nell'ambito della presente consulenza:
+
+\begin{table}[H]
+    \centering
+    \caption{Elenco dei Reperti Esaminati}
+    \begin{tabular}{llp{7em}p{13em}}
+        \toprule
+        \textbf{Reperto} & \textbf{Tipo}        & \textbf{Provenienza} & \textbf{Descrizione}                                                              \\
+        \midrule
+        R1               & Computer Portatile   & Azienda SPA          & PC portatile detenuto dal titolare dell'azienda SPA                               \\
+        R1a              & Disco Rigido Interno & Reperto R1           & Disco rigido interno del PC portatile                                             \\
+        R2               & Memoria USB          & Azienda SRL          & Memoria USB contenente disegni sviluppati da SRL (patrimonio aziendale riservato) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Caratteristiche Tecniche dei Reperti}
+
+\subsubsection{Reperto R1 - Computer Portatile}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Marca e Modello:} [Specificare]
+    \item \textbf{Numero di Serie:} [Specificare]
+    \item \textbf{Sistema Operativo:} [Specificare versione]
+    \item \textbf{Stato al momento del sequestro:} Spento
+\end{itemize}
+
+\subsubsection{Reperto R1a - Disco Rigido Interno}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Marca e Modello:} [Specificare]
+    \item \textbf{Numero di Serie:} [Specificare]
+    \item \textbf{Capacità:} [Specificare in GB/TB]
+    \item \textbf{Interfaccia:} [SATA/SSD/NVMe/Altro]
+    \item \textbf{File System:} [NTFS/FAT32/exFAT/Altro]
+\end{itemize}
+
+\subsubsection{Reperto R2 - Memoria USB}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Marca e Modello:} [Specificare]
+    \item \textbf{Numero di Serie:} [Specificare se disponibile]
+    \item \textbf{Capacità:} [Specificare in GB]
+    \item \textbf{File System:} [NTFS/FAT32/exFAT/Altro]
+    \item \textbf{Numero di file contenuti:} [Specificare]
+\end{itemize}
+
+\section{Metodologia e Strumenti Utilizzati}
+
+\subsection{Principi Metodologici}
+
+L'analisi forense è stata condotta seguendo i principi e le best practices della digital forensics riconosciuti a livello internazionale:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Preservazione dell'integrità delle prove:} Tutti i reperti originali sono stati preservati senza alterazioni
+    \item \textbf{Acquisizione forense certificata:} Creazione di copie bit-a-bit (immagini forensi) dei supporti originali
+    \item \textbf{Verifica dell'integrità:} Utilizzo di algoritmi hash (MD5 e SHA-1) per garantire l'integrità delle copie
+    \item \textbf{Documentazione completa:} Registrazione dettagliata di ogni operazione eseguita
+    \item \textbf{Ripetibilità:} Tutte le operazioni sono ripetibili e verificabili da terzi
+    \item \textbf{Analisi su copie forensi:} Tutte le analisi sono state eseguite sulle immagini forensi, non sui reperti originali
+\end{itemize}
+
+\subsection{Strumenti Utilizzati}
+
+\textbf{Software Forense Utilizzato:}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{[Nome tool acquisizione]} (v. [Versione]) - Acquisizione forense dei dischi
+    \item \textbf{[Nome tool analisi]} (v. [Versione]) - Analisi file system e recupero dati
+\end{itemize}
+
+\textbf{Hardware Utilizzato:}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Write Blocker:} [Marca e modello] per garantire la protezione da scrittura durante l'acquisizione
+\end{itemize}
+
+\section{Attività di Analisi Forense Eseguita}
+
+\subsection{Fase 1: Acquisizione Forense dei Reperti}
+
+\subsubsection{Acquisizione del Disco Rigido Interno (R1a)}
+
+\textbf{Data dell'acquisizione:} [Specificare data e ora]
+
+\textbf{Procedura di acquisizione:}
+
+\begin{enumerate}[leftmargin=*]
+    \item Collegamento del computer portatile R1 tramite write blocker hardware [modello]
+    \item Creazione dell'immagine forense bit-a-bit utilizzando [nome software]
+    \item Calcolo degli hash values del disco originale
+    \item Calcolo degli hash values dell'immagine forense
+    \item Verifica della corrispondenza degli hash (convalida dell'acquisizione)
+\end{enumerate}
+
+\textbf{Valori hash del disco originale:}
+\begin{itemize}[leftmargin=*]
+    \item MD5: [valore hash]
+    \item SHA-1: [valore hash]
+\end{itemize}
+
+\textbf{Valori hash dell'immagine forense:}
+\begin{itemize}[leftmargin=*]
+    \item MD5: [valore hash]
+    \item SHA-1: [valore hash]
+\end{itemize}
+
+\textbf{Risultato:} La corrispondenza perfetta degli hash values conferma che l'immagine forense è una copia bit-a-bit esatta del disco originale.
+
+\textbf{Dimensione totale del disco:} [Specificare GB]
+
+\textbf{Formato dell'immagine:} [E01/DD/AFF/Altro]
+
+\textbf{Nome file immagine:} [Specificare]
+
+\subsubsection{Acquisizione della Memoria USB (R2)}
+
+\textbf{Data dell'acquisizione:} [Specificare data e ora]
+
+\textbf{Procedura di acquisizione:}
+
+\begin{enumerate}[leftmargin=*]
+    \item Collegamento della memoria USB tramite write blocker hardware
+    \item Creazione dell'immagine forense bit-a-bit utilizzando [nome software]
+    \item Calcolo degli hash values della memoria originale
+    \item Calcolo degli hash values dell'immagine forense
+    \item Verifica della corrispondenza degli hash
+    \item Catalogazione dei file contenuti
+\end{enumerate}
+
+\textbf{Valori hash della memoria USB originale:}
+\begin{itemize}[leftmargin=*]
+    \item MD5: [valore hash]
+    \item SHA-1: [valore hash]
+\end{itemize}
+
+\textbf{Valori hash dell'immagine forense:}
+\begin{itemize}[leftmargin=*]
+    \item MD5: [valore hash]
+    \item SHA-1: [valore hash]
+\end{itemize}
+
+\textbf{Contenuto della memoria USB:} [Numero di file e tipologie presenti - disegni CAD, documenti, immagini, etc.]
+
+\subsection{Fase 2: Analisi del File System}
+
+\subsubsection{Analisi del Disco R1a}
+
+\textbf{Sistema operativo identificato:} [Windows/macOS/Linux - versione]
+
+\textbf{Partizioni presenti:}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{Partizione} & \textbf{File System} & \textbf{Dimensione} & \textbf{Etichetta} \\
+        \midrule
+        vol1                & blocco non allocato  & [GB]                & [System]           \\
+        vol2                & [NTFS]               & [GB]                & [Data]             \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analisi delle directory principali:}
+\begin{itemize}[leftmargin=*]
+    \item \texttt{C:\textbackslash Users\textbackslash [utente]} - Directory profilo utente
+    \item \texttt{C:\textbackslash Users\textbackslash [utente]\textbackslash Desktop} - Desktop
+    \item \texttt{C:\textbackslash Users\textbackslash [utente]\textbackslash Documents} - Documenti
+    \item \texttt{C:\textbackslash Users\textbackslash [utente]\textbackslash Downloads} - Download
+    \item Account email configurati: [Elencare]
+\end{itemize}
+
+\subsection{Fase 3: Catalogazione dei File dalla Memoria USB (R2)}
+
+è stato effettuato un inventario completo dei file contenuti nella memoria USB depositata da SRL:
+
+\textbf{File Contenuti nella Memoria USB R2:}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{[file1.dwg]} ([CAD], [KB]) - MD5: \texttt{[hash]}
+    \item \textbf{[file2.pdf]} ([PDF], [KB]) - MD5: \texttt{[hash]}
+    \item \textbf{[...]} ([...], [...]) - MD5: \texttt{[...]}
+\end{itemize}
+
+
+Per ogni file è stato calcolato l'hash value (MD5 e SHA-1) per consentire il confronto con eventuali file presenti sul disco R1a.
+
+\subsection{Fase 4: Ricerca dei File della Memoria USB nel Disco R1a}
+
+\subsubsection{Ricerca per Hash Matching}
+
+è stata effettuata una ricerca dei file della memoria USB (R2) all'interno del disco rigido R1a utilizzando la tecnica del \textit{hash matching}:
+
+\begin{enumerate}[leftmargin=*]
+    \item Calcolo degli hash di tutti i file presenti nel disco R1a
+    \item Confronto degli hash dei file R2 con gli hash dei file R1a
+    \item Identificazione delle corrispondenze esatte (stesso hash = stesso file)
+\end{enumerate}
+
+\textbf{File della Memoria USB Trovati nel Disco R1a:}
+
+\begin{description}
+    \item[[file1.dwg]] -- Esito: \textbf{[Si/No]} \\
+          Hash: \texttt{[hash]} \\
+          Percorso: \texttt{[percorso]}
+
+    \item[[file2.pdf]] -- Esito: \textbf{[Si/No]} \\
+          Hash: \texttt{[hash]} \\
+          Percorso: \texttt{[percorso]}
+\end{description}
+
+
+\subsection{Fase 5: Analisi delle Email}
+
+\subsubsection{Identificazione dei Client Email}
+
+Sono stati identificati i seguenti client email installati nel sistema:
+
+\begin{itemize}[leftmargin=*]
+    \item Microsoft Outlook/Thunderbird/Altro - Versione [x.x]
+    \item Account configurati: [elenco account email]
+\end{itemize}
+
+\subsubsection{Recupero delle Email}
+
+è stata effettuata l'acquisizione e l'analisi delle email attraverso:
+
+\begin{enumerate}[leftmargin=*]
+    \item Estrazione dei file PST/OST (Outlook) o MBOX (Thunderbird)
+    \item Analisi delle email inviate, ricevute, eliminate
+    \item Ricerca di email contenenti allegati
+    \item Identificazione di email con allegati corrispondenti ai file R2
+\end{enumerate}
+
+\subsubsection{Ricerca di Email con Allegati Corrispondenti ai File R2}
+
+Sono state effettuate le seguenti ricerche:
+
+\textbf{Ricerca per nome allegato:}
+\begin{itemize}[leftmargin=*]
+    \item Ricerca di email contenenti allegati con nomi corrispondenti ai file R2
+\end{itemize}
+
+\textbf{Ricerca per hash degli allegati:}
+\begin{itemize}[leftmargin=*]
+    \item Estrazione degli allegati da tutte le email
+    \item Calcolo degli hash degli allegati
+    \item Confronto con gli hash dei file R2
+\end{itemize}
+
+\textbf{Ricerca per contenuto:}
+\begin{itemize}[leftmargin=*]
+    \item Ricerca di keywords correlate ai disegni/progetti di SRL
+    \item Analisi del testo delle email per riferimenti ai documenti riservati
+\end{itemize}
+
+\subsection{Fase 8: Recupero Dati Eliminati}
+
+è stata effettuata un'analisi dello spazio non allocato del disco R1a per recuperare:
+
+\begin{itemize}[leftmargin=*]
+    \item File eliminati ma ancora recuperabili
+    \item Frammenti di file parzialmente sovrascritti
+    \item Tracce di attività di eliminazione intenzionale di file
+\end{itemize}
+
+\textbf{Strumenti utilizzati:} [Nome software di data carving]
+
+\section{Risultati e Riscontri}
+
+\subsection{Risultato della Ricerca dei File nel Disco R1a}
+
+\subsubsection{File Trovati con Corrispondenza Esatta (Hash Matching)}
+
+L'analisi ha individuato i seguenti file della memoria USB R2 presenti nel disco rigido R1a:
+
+\begin{table}[H]
+    \centering
+    \caption{File con Corrispondenza Esatta}
+    \begin{tabular}{llp{4cm}p{3cm}}
+        \toprule
+        \textbf{File} & \textbf{Hash MD5} & \textbf{Percorso in R1a}                                           & \textbf{Stato}     \\
+        \midrule
+        file1.dwg     & [hash]            & [C:\textbackslash Users\textbackslash ...\textbackslash file1.dwg] & [Attivo/Eliminato] \\
+        file2.pdf     & [hash]            & [percorso]                                                         & [Attivo/Eliminato] \\
+        ...           & [...]             & [...]                                                              & [...]              \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Numero totale di file R2 trovati in R1a:} [X su Y]
+
+\textbf{Interpretazione:} La presenza di file con hash identico dimostra che i file sono esattamente gli stessi presenti nella memoria USB di SRL, confermando che i file di proprietà di SRL erano presenti nel computer di SPA.
+
+\subsubsection{File Trovati come Frammenti o Porzioni}
+
+[Descrivere eventuali frammenti parziali dei file R2 trovati nel disco R1a]
+
+\subsubsection{File Non Trovati}
+
+[Elencare i file della memoria USB R2 che NON sono stati trovati nel disco R1a]
+
+\subsection{Risultato dell'Analisi delle Email}
+
+\subsubsection{Email Identificate con Allegati Corrispondenti}
+
+L'analisi delle email ha identificato le seguenti comunicazioni contenenti allegati corrispondenti ai file della memoria USB R2:
+
+\begin{table}[H]
+    \centering
+    \caption{Email con Allegati Corrispondenti ai File R2}
+    \begin{tabular}{p{7em}p{8em}p{8em}p{10em}p{10em}}
+        \toprule
+        \textbf{Data Invio} & \textbf{Mittente} & \textbf{Destinatario} & \textbf{Oggetto} & \textbf{Allegato (Hash)} \\
+        \midrule
+        GG/MM/AAAA          & [email mittente]  & [email destinatario]  & [Oggetto email]  & [nome file] ([hash])     \\
+        ...                 & [...]             & [...]                 & [...]            & [...]                    \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Numero totale di email identificate:} [N]
+
+\textbf{Interpretazione:} L'analisi ha dimostrato che [descrizione: es. ``i file contenuti nella memoria USB di SRL sono stati inviati tramite email dall'indirizzo [email] all'indirizzo [email] in data [data]''].
+
+\subsubsection{Analisi del Mittente}
+
+\textbf{Account email del mittente:} [specificare]
+
+\textbf{Identificazione del mittente:}
+\begin{itemize}[leftmargin=*]
+    \item Nome visualizzato: [nome]
+    \item Indirizzo email: [email]
+    \item Relazione con SRL: [ex dipendente/altro]
+    \item Relazione con SPA: [dipendente/titolare/altro]
+\end{itemize}
+
+\subsubsection{Analisi del Destinatario}
+
+\textbf{Account email del destinatario:} [specificare]
+
+\textbf{Identificazione del destinatario:}
+\begin{itemize}[leftmargin=*]
+    \item Nome visualizzato: [nome]
+    \item Indirizzo email: [email]
+    \item Relazione con SPA: [titolare/dipendente/altro]
+\end{itemize}
+
+\subsubsection{Analisi Temporale degli Invii}
+
+\begin{table}[H]
+    \centering
+    \caption{Timeline degli Invii Email}
+    \begin{tabular}{lllp{4cm}}
+        \toprule
+        \textbf{Data/Ora} & \textbf{Mittente} & \textbf{Destinatario} & \textbf{File Allegato} \\
+        \midrule
+        timestamp         & [email]           & [email]               & [file]                 \\
+        timestamp         & [email]           & [email]               & [file]                 \\
+        ...               & [...]             & [...]                 & [...]                  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Periodo degli invii:} [Dal GG/MM/AAAA al GG/MM/AAAA]
+
+\subsection{Analisi della Legalità dell'Invio}
+
+Per determinare se l'invio è avvenuto illegalmente, sono stati considerati i seguenti elementi:
+
+\subsubsection{Elementi a Supporto dell'Illegalità dell'Invio}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Natura riservata dei documenti:} I file costituiscono patrimonio aziendale riservato di SRL
+    \item \textbf{Assenza di autorizzazione:} [Se applicabile: Non risultano autorizzazioni da parte di SRL all'invio dei documenti]
+    \item \textbf{Contesto dell'invio:} [Descrivere: es. ``L'invio è avvenuto dopo la cessazione del rapporto di lavoro dell'ex dipendente con SRL'']
+    \item \textbf{Destinatario:} [Descrivere: es. ``Il destinatario è un'azienda concorrente (SPA)'']
+    \item \textbf{Contenuto delle email:} [Se applicabile: analisi del testo delle email che potrebbe indicare consapevolezza dell'illegalità]
+\end{itemize}
+
+\subsection{Analisi dei Metadati dei File}
+
+Per i file trovati sono stati analizzati i metadati:
+
+\begin{table}[H]
+    \centering
+    \caption{Metadati dei File Trovati}
+    \begin{tabular}{lllll}
+        \toprule
+        \textbf{File} & \textbf{Autore} & \textbf{Data Creazione} & \textbf{Data Modifica} & \textbf{Azienda} \\
+        \midrule
+        file1         & [autore]        & [data]                  & [data]                 & [SRL]            \\
+        file2         & [autore]        & [data]                  & [data]                 & [SRL]            \\
+        ...           & [...]           & [...]                   & [...]                  & [...]            \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Interpretazione:} I metadati confermano l'origine dei file dall'azienda SRL.
+
+\subsection{Evidenze di Tentativi di Occultamento}
+
+[Descrivere eventuali evidenze di tentativi di cancellazione, occultamento o distruzione delle prove, quali:]
+\begin{itemize}[leftmargin=*]
+    \item File eliminati e recuperati dallo spazio non allocato
+    \item Utilizzo di software di cancellazione sicura
+    \item Eliminazione di email dalla cartella ``Posta inviata''
+    \item Formattazione di unità di storage
+    \item Alterazione di timestamp
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Sintesi dei Riscontri Tecnici}
+    \begin{tabular}{lp{8cm}l}
+        \toprule
+        \textbf{Elemento}      & \textbf{Descrizione}                                         & \textbf{Esito}      \\
+        \midrule
+        Acquisizione reperti   & Acquisizione forense di disco R1a e memoria USB R2           & POSITIVO            \\
+        File R2 trovati in R1a & [X su Y] file della memoria USB trovati nel disco            & [POSITIVO/PARZIALE] \\
+        Email con allegati     & Identificate [N] email con allegati corrispondenti a file R2 & [POSITIVO/NEGATIVO] \\
+        Mittente email         & Identificato come [ex dipendente SRL]                        & POSITIVO            \\
+        Destinatario email     & Identificato come [titolare/dipendente SPA]                  & POSITIVO            \\
+        Illegalità dell'invio  & Elementi a supporto dell'invio illegale identificati         & [POSITIVO/PARZIALE] \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Conclusioni}
+
+\subsection{Sintesi dell'Attività Svolta}
+
+La presente consulenza tecnica è stata condotta con l'obiettivo di rispondere ai quesiti posti dal Giudice nell'ambito della controversia tra SRL e SPA.
+
+L'attività svolta ha incluso:
+\begin{itemize}[leftmargin=*]
+    \item Acquisizione forense del disco rigido interno del computer portatile sequestrato presso SPA
+    \item Acquisizione forense della memoria USB contenente i disegni di proprietà di SRL
+    \item Analisi comparativa dei file mediante hash matching
+    \item Analisi delle email e degli allegati
+    \item Analisi dei timestamp e dei metadati
+    \item Ricerca di file eliminati nello spazio non allocato
+    \item Analisi dei log di sistema
+\end{itemize}
+
+Tutte le operazioni sono state condotte secondo le best practices riconosciute in ambito di digital forensics, garantendo l'integrità delle prove e la ripetibilità delle analisi.
+
+\subsection{Considerazioni sul Caso}
+
+[In questa sezione il consulente può fornire osservazioni tecniche aggiuntive che, pur non essendo strettamente necessarie per rispondere ai quesiti, possono essere utili per la comprensione complessiva del caso. Ad esempio:]
+
+\begin{itemize}[leftmargin=*]
+    \item Valutazione della compatibilità temporale degli eventi
+    \item Osservazioni su eventuali incongruenze o elementi di particolare rilevanza
+    \item Suggerimenti su ulteriori accertamenti tecnici eventualmente necessari
+    \item Commenti sulla plausibilità tecnica di scenari alternativi
+\end{itemize}
+
+\subsection{Dichiarazione Finale}
+
+Il sottoscritto consulente tecnico dichiara che:
+\begin{itemize}[leftmargin=*]
+    \item L'analisi è stata condotta in modo imparziale e obiettivo
+    \item Sono stati seguiti i principi scientifici e le metodologie riconosciute dalla comunità forense digitale
+    \item Tutte le informazioni riportate nella presente relazione sono veritiere e supportate dalle evidenze tecniche raccolte
+    \item è disponibile a fornire chiarimenti e a rispondere a eventuali quesiti integrativi
+    \item è disponibile a testimoniare in sede giudiziale in merito ai risultati della consulenza
+\end{itemize}
+
+\end{document}
